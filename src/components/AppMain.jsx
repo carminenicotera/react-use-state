@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const languages = [
   {
     id: 1,
@@ -33,22 +35,24 @@ const languages = [
 
 export default function AppMain() {
 
-
+  const [selectLanguage, setLanguage] = useState(false)
 
   return (
     <>
-      <div>
-        <button>prova</button>
-        <button>prova</button>
-        <button>prova</button>
-        <button>prova</button>
-        <button>prova</button>
-        <button>prova</button>
+      <div className="buttons">
+        {
+          languages.map(language => (
+            <button key={ language.id } onClick={ () => setLanguage(language) } className="btn btn-primary">{ language.title }</button>
+          ))
+        }
       </div>
-      <div className="box">
-        <h2>html</h2>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis doloribus excepturi est eaque veritatis aspernatur ut aperiam cumque, quis provident ipsam optio. Dignissimos ut itaque eveniet enim accusantium quo quas.
-      </div>
+
+      { selectLanguage && (
+        <div className="box">
+          <h2>{selectLanguage.title}</h2>
+          <p>{selectLanguage.description}</p>
+        </div>
+      )}
     </>
 
   )
