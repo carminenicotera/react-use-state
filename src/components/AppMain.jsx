@@ -42,7 +42,7 @@ export default function AppMain() {
       <div className="buttons">
         {
           languages.map(language => (
-            <button key={ language.id } onClick={ () => setLanguage(language) } className="btn btn-primary">{ language.title }</button>
+            <button key={ language.id } onClick={ () => setLanguage(language) } className="btn btn-primary m-4">{ language.title }</button>
           ))
         }
       </div>
